@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --navy: #0A1628;
+    --navy-light: #1A2E44;
+    --text-color: #0A1628;
+    --font-heading: 'Instrument Serif', serif;
+    --font-body: 'Inter', sans-serif;
+    --container-width: 1200px;
+    --padding-section: 100px 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Subtle Geometric Pattern Background */
+.bg-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: var(--white);
+    background-image: radial-gradient(var(--light-gray) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.5;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+.bold-condensed {
+    font-weight: 400; /* Instrument Serif is naturally fairly condensed */
+    font-style: italic; /* Adding some character */
+}
+
+/* Layout */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: var(--padding-section);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to top, var(--white), transparent);
+}
+
+.hero h1 {
+    font-size: clamp(4rem, 15vw, 10rem);
+    line-height: 0.9;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.1rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 18px 45px;
+    background-color: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--navy-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(10, 22, 40, 0.15);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+/* About Section */
+.about {
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.about p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    color: #444;
+}
+
+/* Services Section */
+.services {
+    background-color: var(--light-gray);
+    padding: 100px 20px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.service-card {
+    background-color: var(--white);
+    padding: 40px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(10, 22, 40, 0.05);
+}
+
+.service-card:hover {
+    transform: scale(1.02);
+}
+
+.service-card h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.service-card .price {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--navy);
+}
+
+/* Visit Us Section */
+.visit {
+    text-align: center;
+}
+
+.visit h2 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.visit-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.address-text {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.insta-handle {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Footer */
+footer {
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 30px;
+    }
+    
+    .hero h1 {
+        font-size: 4rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    .about h2, .services h2, .visit h2 {
+        font-size: 2.5rem;
+    }
+}
